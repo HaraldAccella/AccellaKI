@@ -1,0 +1,69 @@
+{
+  "branch_id": "process",
+  "display_name": "Process",
+  "description": "Internal process expert for approved procedures, routines, and company workflows.",
+  "groups": [
+    {
+      "name": "ai-process",
+      "description": "Users allowed to access the Process AI expert and process knowledge.",
+      "data": {
+        "config": {
+          "share": "members"
+        }
+      },
+      "permissions": {}
+    }
+  ],
+  "default_access_grants": [
+    {
+      "principal_type": "group",
+      "group_name": "ai-process",
+      "permission": "read"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "process_knowledge",
+      "name": "Process AI Knowledge",
+      "description": "Approved internal procedures, routines, checklists, and workflows.",
+      "source_dir": "../../memory/approved_knowledge/process",
+      "glob": "*.md"
+    }
+  ],
+  "prompts": [
+    {
+      "command": "/process-check",
+      "name": "Process Check",
+      "content_file": "prompts/process.md",
+      "tags": ["process", "internal"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "process-guidance",
+      "name": "Process Guidance",
+      "description": "How the process assistant should answer using approved procedures and internal routines.",
+      "content_file": "skills/process-guidance.md",
+      "tags": ["process", "internal", "sop"]
+    }
+  ],
+  "tools": [],
+  "models": [
+    {
+      "id": "process-ai",
+      "name": "Process AI",
+      "base_model_id": "qwen3:8b",
+      "description": "Local process expert using approved internal process knowledge only.",
+      "system_prompt_file": "../../configs/openwebui/process-ai-system-prompt.md",
+      "knowledge": ["process_knowledge"],
+      "skills": ["process-guidance"],
+      "tools": ["server:company-memory-process"],
+      "params": {
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "num_ctx": 16000
+      },
+      "tags": ["process", "local", "internal"]
+    }
+  ]
+}

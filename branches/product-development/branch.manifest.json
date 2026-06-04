@@ -1,0 +1,69 @@
+{
+  "branch_id": "product-development",
+  "display_name": "Product Development",
+  "description": "Internal product-development expert for approved technical, architecture, and debugging knowledge.",
+  "groups": [
+    {
+      "name": "ai-product-development",
+      "description": "Users allowed to access the Product Development AI expert and product-development knowledge.",
+      "data": {
+        "config": {
+          "share": "members"
+        }
+      },
+      "permissions": {}
+    }
+  ],
+  "default_access_grants": [
+    {
+      "principal_type": "group",
+      "group_name": "ai-product-development",
+      "permission": "read"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "product_development_knowledge",
+      "name": "Product Development AI Knowledge",
+      "description": "Approved technical notes, architecture decisions, debugging patterns, and implementation guidance.",
+      "source_dir": "../../memory/approved_knowledge/product-development",
+      "glob": "*.md"
+    }
+  ],
+  "prompts": [
+    {
+      "command": "/product-development-check",
+      "name": "Product Development Check",
+      "content_file": "prompts/product-development.md",
+      "tags": ["product-development", "internal"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "product-development-guidance",
+      "name": "Product Development Guidance",
+      "description": "How Product Development AI should answer using approved technical knowledge without exposing secrets.",
+      "content_file": "skills/product-development-guidance.md",
+      "tags": ["product-development", "internal", "technical"]
+    }
+  ],
+  "tools": [],
+  "models": [
+    {
+      "id": "product-development-ai",
+      "name": "Product Development AI",
+      "base_model_id": "qwen3:8b",
+      "description": "Local product-development expert using approved technical knowledge only.",
+      "system_prompt_file": "../../configs/openwebui/product-development-ai-system-prompt.md",
+      "knowledge": ["product_development_knowledge"],
+      "skills": ["product-development-guidance"],
+      "tools": ["server:company-memory-product-development"],
+      "params": {
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "num_ctx": 16000
+      },
+      "tags": ["product-development", "local", "internal"]
+    }
+  ]
+}

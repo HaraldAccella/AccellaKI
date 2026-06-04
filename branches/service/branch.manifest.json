@@ -1,0 +1,69 @@
+{
+  "branch_id": "service",
+  "display_name": "Service",
+  "description": "Internal service support expert for closed-case reuse and grounded draft answers.",
+  "groups": [
+    {
+      "name": "ai-service",
+      "description": "Users allowed to access the Service AI expert and service knowledge.",
+      "data": {
+        "config": {
+          "share": "members"
+        }
+      },
+      "permissions": {}
+    }
+  ],
+  "default_access_grants": [
+    {
+      "principal_type": "group",
+      "group_name": "ai-service",
+      "permission": "read"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "service_knowledge",
+      "name": "Service AI Knowledge",
+      "description": "Approved, anonymized support-case knowledge for the service department.",
+      "source_dir": "../../memory/approved_knowledge/service",
+      "glob": "*.md"
+    }
+  ],
+  "prompts": [
+    {
+      "command": "/service-triage",
+      "name": "Service Case Triage",
+      "content_file": "prompts/service-triage.md",
+      "tags": ["service", "triage"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "service-case-resolution",
+      "name": "Service Case Resolution",
+      "description": "How the service assistant should reason over support cases and produce safe draft answers.",
+      "content_file": "skills/service-case-resolution.md",
+      "tags": ["service", "support", "internal"]
+    }
+  ],
+  "tools": [],
+  "models": [
+    {
+      "id": "service-ai",
+      "name": "Service AI",
+      "base_model_id": "qwen3:8b",
+      "description": "Local service expert using approved support knowledge only.",
+      "system_prompt_file": "../../configs/openwebui/service-ai-system-prompt.md",
+      "knowledge": ["service_knowledge"],
+      "skills": ["service-case-resolution"],
+      "tools": ["server:company-memory-service"],
+      "params": {
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "num_ctx": 16000
+      },
+      "tags": ["service", "local", "internal"]
+    }
+  ]
+}

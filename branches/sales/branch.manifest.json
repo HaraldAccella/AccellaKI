@@ -1,0 +1,69 @@
+{
+  "branch_id": "sales",
+  "display_name": "Sales",
+  "description": "Internal sales expert for approved positioning, qualification, and objection-handling knowledge.",
+  "groups": [
+    {
+      "name": "ai-sales",
+      "description": "Users allowed to access the Sales AI expert and sales knowledge.",
+      "data": {
+        "config": {
+          "share": "members"
+        }
+      },
+      "permissions": {}
+    }
+  ],
+  "default_access_grants": [
+    {
+      "principal_type": "group",
+      "group_name": "ai-sales",
+      "permission": "read"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "sales_knowledge",
+      "name": "Sales AI Knowledge",
+      "description": "Approved sales positioning, qualification, objection handling, and product-fit knowledge.",
+      "source_dir": "../../memory/approved_knowledge/sales",
+      "glob": "*.md"
+    }
+  ],
+  "prompts": [
+    {
+      "command": "/sales-assist",
+      "name": "Sales Assist",
+      "content_file": "prompts/sales.md",
+      "tags": ["sales", "internal"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "sales-guidance",
+      "name": "Sales Guidance",
+      "description": "How Sales AI should answer with approved sales knowledge without inventing terms or commitments.",
+      "content_file": "skills/sales-guidance.md",
+      "tags": ["sales", "internal", "commercial"]
+    }
+  ],
+  "tools": [],
+  "models": [
+    {
+      "id": "sales-ai",
+      "name": "Sales AI",
+      "base_model_id": "qwen3:8b",
+      "description": "Local sales expert using approved sales knowledge only.",
+      "system_prompt_file": "../../configs/openwebui/sales-ai-system-prompt.md",
+      "knowledge": ["sales_knowledge"],
+      "skills": ["sales-guidance"],
+      "tools": ["server:company-memory-sales"],
+      "params": {
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "num_ctx": 16000
+      },
+      "tags": ["sales", "local", "internal"]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Local data with personal/company information
+memory/raw_exports/*
+memory/draft_case_notes/*
+memory/approved_knowledge/*
+!memory/raw_exports/.gitkeep
+!memory/raw_exports/README.md
+!memory/draft_case_notes/.gitkeep
+!memory/draft_case_notes/README.md
+!memory/approved_knowledge/.gitkeep
+!memory/approved_knowledge/README.md
+!memory/approved_knowledge/*/
+memory/approved_knowledge/*/*
+!memory/approved_knowledge/*/.gitkeep
+!memory/approved_knowledge/*/README.md
+
+# Local runtime secrets/state
+.env
+*.log
+logs/
+.venv-openwebui/
+.venv-company-memory/
+company-memory-data/
+openwebui-openapi.json
+
+# Python caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Open WebUI/exports/backups
+backups/
+openwebui-data/
+ollama-data/

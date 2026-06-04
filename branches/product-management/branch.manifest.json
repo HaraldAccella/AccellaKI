@@ -1,0 +1,69 @@
+{
+  "branch_id": "product-management",
+  "display_name": "Product Management",
+  "description": "Internal product-management expert for approved roadmap, prioritization, and customer-need context.",
+  "groups": [
+    {
+      "name": "ai-product-management",
+      "description": "Users allowed to access the Product Management AI expert and product-management knowledge.",
+      "data": {
+        "config": {
+          "share": "members"
+        }
+      },
+      "permissions": {}
+    }
+  ],
+  "default_access_grants": [
+    {
+      "principal_type": "group",
+      "group_name": "ai-product-management",
+      "permission": "read"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "product_management_knowledge",
+      "name": "Product Management AI Knowledge",
+      "description": "Approved product-management knowledge, feature intent, roadmap context, and prioritization notes.",
+      "source_dir": "../../memory/approved_knowledge/product-management",
+      "glob": "*.md"
+    }
+  ],
+  "prompts": [
+    {
+      "command": "/product-management-brief",
+      "name": "Product Management Brief",
+      "content_file": "prompts/product-management.md",
+      "tags": ["product-management", "internal"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "product-management-guidance",
+      "name": "Product Management Guidance",
+      "description": "How Product Management AI should answer with approved product intent and prioritization context.",
+      "content_file": "skills/product-management-guidance.md",
+      "tags": ["product-management", "internal", "product"]
+    }
+  ],
+  "tools": [],
+  "models": [
+    {
+      "id": "product-management-ai",
+      "name": "Product Management AI",
+      "base_model_id": "qwen3:8b",
+      "description": "Local product-management expert using approved product knowledge only.",
+      "system_prompt_file": "../../configs/openwebui/product-management-ai-system-prompt.md",
+      "knowledge": ["product_management_knowledge"],
+      "skills": ["product-management-guidance"],
+      "tools": ["server:company-memory-product-management"],
+      "params": {
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "num_ctx": 16000
+      },
+      "tags": ["product-management", "local", "internal"]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "branch_id": "legal",
+  "display_name": "Legal",
+  "description": "Internal legal knowledge expert for approved legal guidance and escalation support.",
+  "groups": [
+    {
+      "name": "ai-legal",
+      "description": "Users allowed to access the Legal AI expert and legal knowledge.",
+      "data": {
+        "config": {
+          "share": "members"
+        }
+      },
+      "permissions": {}
+    }
+  ],
+  "default_access_grants": [
+    {
+      "principal_type": "group",
+      "group_name": "ai-legal",
+      "permission": "read"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "legal_knowledge",
+      "name": "Legal AI Knowledge",
+      "description": "Approved legal knowledge notes, internal guidelines, contract playbooks, and escalation rules.",
+      "source_dir": "../../memory/approved_knowledge/legal",
+      "glob": "*.md"
+    }
+  ],
+  "prompts": [
+    {
+      "command": "/legal-check",
+      "name": "Legal Check",
+      "content_file": "prompts/legal.md",
+      "tags": ["legal", "internal"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "legal-guidance",
+      "name": "Legal Guidance",
+      "description": "How Legal AI should retrieve approved internal legal knowledge without giving binding advice.",
+      "content_file": "skills/legal-guidance.md",
+      "tags": ["legal", "internal", "governance"]
+    }
+  ],
+  "tools": [],
+  "models": [
+    {
+      "id": "legal-ai",
+      "name": "Legal AI",
+      "base_model_id": "qwen3:8b",
+      "description": "Local legal expert using approved internal legal knowledge only.",
+      "system_prompt_file": "../../configs/openwebui/legal-ai-system-prompt.md",
+      "knowledge": ["legal_knowledge"],
+      "skills": ["legal-guidance"],
+      "tools": ["server:company-memory-legal"],
+      "params": {
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "num_ctx": 16000
+      },
+      "tags": ["legal", "local", "internal"]
+    }
+  ]
+}

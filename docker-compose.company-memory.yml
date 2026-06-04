@@ -1,0 +1,21 @@
+services:
+  company-memory-postgres:
+    image: pgvector/pgvector:pg16
+    container_name: accella-company-memory-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${COMPANY_MEMORY_POSTGRES_PORT:-5433}:5432"
+    environment:
+      POSTGRES_DB: ${COMPANY_MEMORY_POSTGRES_DB:-company_memory}
+      POSTGRES_USER: ${COMPANY_MEMORY_POSTGRES_USER:-company_memory}
+      POSTGRES_PASSWORD: ${COMPANY_MEMORY_POSTGRES_PASSWORD:-company_memory_local_change_me}
+    volumes:
+      - company-memory-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  company-memory-postgres:
