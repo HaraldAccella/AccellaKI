@@ -1,0 +1,2 @@
+# AccellaKI
+KI for bedrift
